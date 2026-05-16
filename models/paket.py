@@ -30,6 +30,42 @@ class Paket:
 
     def __str__(self):
         return f"Paket adı: {self.__paket_adi}, Fiyat: {self.__fiyat}, Süre: {self.__sure}"
+
+
+class KonusmaPaketi(Paket):
+    def __init__(self,paket_adi,fiyat,sure,dakika):
+        super().__init__(paket_adi,fiyat,sure)
+        self.__dakika=dakika
+
+    def get_dakika(self):
+        return self.__dakika
+
+    def __str__(self):
+        return f"Paket adı: {self.get_paket_adi()}, Fiyat: {self.get_fiyat()}, Süre: {self.get_sure()}, Dakika: {self.get_dakika()}"
+
+    
+class InternetPaketi(Paket):
+    def __init__(self,paket_adi,fiyat,sure,gb):
+        super().__init__(paket_adi,fiyat,sure)
+        self.__gb=gb
+    
+    def get_gb(self):
+        return self.__gb
+
+    def __str__(self):
+        return f"Paket adı: {self.get_paket_adi()}, Fiyat: {self.get_fiyat()}, Süre: {self.get_sure()}, GB: {self.get_gb()}"
+
+
+class SmsPaketi(Paket):
+    def __init__(self,paket_adi,fiyat,sure,sms_sayisi):
+        super().__init__(paket_adi,fiyat,sure)
+        self.__sms_sayisi=sms_sayisi
+
+    def get_sms_sayisi(self):
+        return self.__sms_sayisi
+    
+    def __str__(self):
+        return f"Paket adı: {self.get_paket_adi()}, Fiyat: {self.get_fiyat()}, Süre: {self.get_sure()}, SMS Sayısı: {self.get_sms_sayisi()}"
     
             
 
