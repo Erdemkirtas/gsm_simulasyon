@@ -5,7 +5,7 @@ class FaturaServisi:
         self.__sayac=1
 
     def fatura_olustur(self, musteri, tutar, tarih):
-        fatura_no = f"F{self.__sayac}"
+        fatura_no = str(self.__sayac).zfill(6)
         fatura = Fatura(fatura_no, musteri, tutar, tarih)
         self.__faturalar.append(fatura)
         self.__sayac += 1
