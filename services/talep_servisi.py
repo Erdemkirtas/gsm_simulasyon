@@ -5,7 +5,7 @@ class TalepServisi:
         self.__sayac=1
 
     def talep_olustur(self,musteri,aciklama,talep_turu,ekstra=None):
-        talep_no=f"T{self.__sayac}"
+        talep_no = str(self.__sayac).zfill(6)
         if talep_turu=="sikayet":
             talep=SikayetTalebi(talep_no,musteri,aciklama,ekstra)
         elif talep_turu=="ariza":
