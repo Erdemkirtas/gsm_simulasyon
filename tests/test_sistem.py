@@ -1,3 +1,4 @@
+"""Sistem testleri"""
 import pytest
 from datetime import datetime
 from services.musteri_servisi import MusteriServisi
@@ -7,6 +8,7 @@ from services.talep_servisi import TalepServisi
 from models.paket import KonusmaPaketi
 
 def test_sistem_fatura_akisi():
+    #fatura akışını test eder
     musteri_servisi = MusteriServisi()
     paket_servisi = PaketServisi()
     fatura_servisi = FaturaServisi()
@@ -25,6 +27,7 @@ def test_sistem_fatura_akisi():
     assert fatura.get_odendi_mi() == True  
 
 def test_sistem_talep_akisi():
+    #talep akışını test eder
     musteri_servisi = MusteriServisi()
     talep_servisi = TalepServisi()
     
@@ -38,6 +41,7 @@ def test_sistem_talep_akisi():
 
 
 def test_sistem_entegrasyon():
+    #sistem entegrasyonunu test eder
     musteri_servisi = MusteriServisi()
     paket_servisi = PaketServisi()
     fatura_servisi = FaturaServisi()
