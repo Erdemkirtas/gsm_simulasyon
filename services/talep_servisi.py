@@ -1,10 +1,14 @@
 from models.talep import SikayetTalebi, ArizaTalebi, PaketDegisiklikTalebi
 class TalepServisi:
+    """
+    Bu servis, taleplerin oluşturulması, sorgulanması ve ödenmesi işlemlerini yönetir.
+    """
     def __init__(self):
         self.__talepler=[]
         self.__sayac=1
 
     def talep_olustur(self,musteri,aciklama,talep_turu,ekstra=None):
+        # Talep numarasını oluşturur.
         talep_no = str(self.__sayac).zfill(6)
         if talep_turu=="sikayet":
             talep=SikayetTalebi(talep_no,musteri,aciklama,ekstra)
@@ -19,12 +23,14 @@ class TalepServisi:
         return talep
     
     def talep_sorgula(self,talep_no):
+        # Talep numarasını kullanarak faturayı sorgular.
         for talep in self.__talepler:
             if talep.get_talep_no()==talep_no:
                 return talep
         return None
 
     def talep_kapat(self,talep_no):
+        # Talep numarasını kullanarak faturayı sorgular.
         talep=self.talep_sorgula(talep_no)
         if talep is None:
             raise ValueError("talep bulunamadı")
