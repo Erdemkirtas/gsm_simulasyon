@@ -1,3 +1,4 @@
+#formatlama fonksiyonları
 def para_formatla(tutar):
     return f"{tutar:,.2f} TL"   
 
