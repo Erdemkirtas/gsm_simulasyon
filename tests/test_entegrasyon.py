@@ -1,3 +1,4 @@
+# entegrasyon testleri
 import pytest
 from datetime import datetime
 from services.musteri_servisi import MusteriServisi
@@ -6,7 +7,14 @@ from services.fatura_servisi import FaturaServisi
 from services.talep_servisi import TalepServisi
 from models.paket import KonusmaPaketi
 
+"""
+Bu test dosyası, sistemin entegre şekilde çalışıp çalışmadığını test eder.
+"""
+
 def test_musteri_kayit_ve_bakiye():
+    """
+    Müşteri kaydı ve bakiye işlemlerini test eder.
+    """
     musteri_servisi=MusteriServisi()
     musteri=musteri_servisi.musteri_kayit("Ahmet", "Yilmaz", "12345678901", "5551234567")
     assert musteri.get_telefon_no()=="5551234567"
@@ -15,6 +23,7 @@ def test_musteri_kayit_ve_bakiye():
     assert musteri.get_bakiye() == 200
 
 def test_musteri_ve_paket_ata():
+    #Müşteri ve paket işlemlerini test eder.
     musteri_serivisi=MusteriServisi()
     musteri=musteri_serivisi.musteri_kayit("Ahmet", "Yilmaz", "12345678901", "5551234567")
     paket_serivisi=PaketServisi()
@@ -24,6 +33,7 @@ def test_musteri_ve_paket_ata():
     assert musteri.get_aktif_paket().get_paket_adi() == "Konusma500"    
 
 def test_musteri_ve_fatura_olustur():
+    #Müşteri ve fatura işlemlerini test eder.
     musteri_servisi = MusteriServisi()
     musteri = musteri_servisi.musteri_kayit("Ahmet", "Yilmaz", "12345678901", "5551234567")
     fatura_servisi = FaturaServisi()
@@ -33,6 +43,7 @@ def test_musteri_ve_fatura_olustur():
     assert fatura.get_tarih() == tarih
 
 def test_musteri_paket_fatura_islemleri():
+    #Müşteri, paket ve fatura işlemlerini test eder.
     musteri_servisi = MusteriServisi()
     paket_servisi = PaketServisi()
     fatura_servisi = FaturaServisi()
@@ -50,6 +61,7 @@ def test_musteri_paket_fatura_islemleri():
     assert fatura.get_odendi_mi() == True
 
 def test_musteri_paket_talep():
+    #Müşteri, paket ve talep işlemlerini test eder.
     musteri_servisi = MusteriServisi()
     paket_servisi = PaketServisi()
     talep_servisi = TalepServisi()
