@@ -7,6 +7,8 @@ from utils.formatlama import para_formatla, tarih_formatla
 from utils.dogrulama import pozitif_sayi_dogrula, bos_olmayani_dogrula, boolean_dogrula
 from datetime import datetime
 
+#util fonksiyonları test
+
 print(f"Para formatlama: {para_formatla(1000)}")
 print(f"Tarih formatlama: {tarih_formatla('2022-01-01')}")
 print(f"Pozitif sayı doğrulama: {pozitif_sayi_dogrula(100)}")
